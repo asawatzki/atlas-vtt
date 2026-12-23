@@ -97,7 +97,7 @@ import { soundRemoteSettingsSection } from './src/app/settings/soundRemoteSettin
 import { registerSoundRemote } from './src/app/plugin/soundRemote';
 import { registerOnlinePlay, type OnlinePlay } from './src/app/plugin/onlinePlay';
 import { registerAtlasAccount } from './src/app/plugin/atlasAccount';
-import { accountSettingsSection } from './src/app/account/accountSettingsSection';
+import { accountSettingsSections } from './src/app/account/ownServerSettingsSection';
 import type { TableChat } from './src/app/online/gm/tableChat';
 import { registerPlayerWindowReloadCleanup } from './src/app/plugin/playerWindowReload';
 import { registerReturnToAtlasOnClose } from './src/app/plugin/returnToAtlasOnClose';
@@ -318,7 +318,7 @@ export default class AtlasVTTPlugin extends Plugin {
       hotkeySettingsSection(this.settingsService),
       onboardingSettingsSection(this.settingsService),
       changelogSettingsSection(this.settingsService, changelogService, this.manifest.version, updateWatch),
-      accountSettingsSection(account),
+      ...accountSettingsSections(this.app, account),
       ...onlinePlay.settingsSections(),
       ...(EXPERIMENTAL_SWITCHES.length > 0 ? [experimentalSettingsSection(this.settingsService)] : []),
       supportSettingsSection(issueReporter),

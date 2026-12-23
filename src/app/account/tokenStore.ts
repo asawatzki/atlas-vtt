@@ -1,4 +1,5 @@
 import { requireApiVersion, type App } from 'obsidian';
+import { serverSecretId } from './ownServer';
 
 /** The secret's id: one sign-in for everything the Atlas account is used for (online play, the Armarium). */
 export const ACCOUNT_SECRET_ID = 'atlas-account';
@@ -26,19 +27,20 @@ export function secretTokenStore(app: App): TokenStore {
   // The version is written out, not `SECRET_STORAGE_VERSION`: the lint rule that allows `secretStorage` reads it from this call.
   if (requireApiVersion('1.11.4')) {
     const storage = app.secretStorage;
+    const id = serverSecretId(ACCOUNT_SECRET_ID);
     return {
       get: () => {
         try {
-          const token = storage.getSecret(ACCOUNT_SECRET_ID);
+          const token = storage.getSecret(id);
           return token === null || token === '' ? null : token;
         } catch {
           return null;
         }
       },
-      set: (token) => storage.setSecret(ACCOUNT_SECRET_ID, token),
+      set: (token) => storage.setSecret(id, token),
       clear: () => {
         try {
-          storage.setSecret(ACCOUNT_SECRET_ID, '');
+          storage.setSecret(id, '');
         } catch {
           // Nothing was kept where storage is not available.
         }

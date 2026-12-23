@@ -1,11 +1,11 @@
-import { ACCOUNTS_ORIGIN } from '../../account/accountServers';
+import { accountsOrigin } from '../../account/ownServer';
 import { field, type Http, type HttpRequest, type HttpResponse } from '../../account/http';
 import { DECLARATION, type ListingFields, type OwnListing, type SubmissionView, type UploadEligibility, type UploadTicket } from './uploadContract';
 import { parseEligibility, parseOwnListing, parseSubmission, parseTicket, readFieldProblems } from './uploadReaders';
 import type { PageRequest } from '../myUploadsRequests';
 
 /** The Armarium's API, on the account service's origin: the only place the plugin sends the token for it. */
-export const ARMARIUM_API = `${ACCOUNTS_ORIGIN}/v1/armarium`;
+const armariumApi = (): string => `${accountsOrigin()}/v1/armarium`;
 
 /** A refusal of the Armarium API with its code; `network` when no answer came, `internal` for one Atlas cannot read. */
 export class ArmariumError extends Error {
@@ -114,7 +114,7 @@ export class ArmariumApi {
     if (token === null) return { status: 401, body: { code: 'signed-out' } };
     let response: HttpResponse;
     try {
-      response = await this.ports.http({ method, url: `${ARMARIUM_API}${path}`, authorization: `Bearer ${token}`, ...(body === undefined ? {} : { json: body }) });
+      response = await this.ports.http({ method, url: `${armariumApi()}${path}`, authorization: `Bearer ${token}`, ...(body === undefined ? {} : { json: body }) });
     } catch {
       return { status: 0, body: null };
     }
@@ -130,7 +130,7 @@ export class ArmariumApi {
     const token = this.ports.token();
     if (token === null) throw new ArmariumError(401, 'signed-out');
     const { path, ...rest } = request;
-    const sent: HttpRequest = { ...rest, url: `${ARMARIUM_API}${path}`, authorization: `Bearer ${token}` };
+    const sent: HttpRequest = { ...rest, url: `${armariumApi()}${path}`, authorization: `Bearer ${token}` };
     let response: HttpResponse;
     try {
       response = await this.ports.http(sent);

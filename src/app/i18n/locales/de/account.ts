@@ -20,4 +20,11 @@ export const account: Translation = {
   'account.unreachable': 'Atlas kann die Anmeldung gerade nicht erreichen.',
   'account.serverSignedOut': 'Du wurdest von deinem Atlas-Konto abgemeldet.',
   'account.noStorage': 'Obsidian kann die Anmeldung auf diesem Gerät nicht speichern: Der sichere Speicher ist nicht verfügbar.',
+  'account.ownServer.heading': 'Eigener Server',
+  'account.ownServer.name': 'Serveradresse',
+  'account.ownServer.desc': 'Online-Tische auf einem Server hosten, den du selbst betreibst, zum Beispiel https://table.example.org. Leer lassen für Atlas Online. Die Adresse bleibt auf diesem Gerät und gilt nach einem Neustart von Obsidian.',
+  'account.ownServer.save': 'Speichern',
+  'account.ownServer.invalid': 'Gib eine Adresse ohne Pfad ein, etwa https://table.example.org.',
+  'account.ownServer.saved': 'Gespeichert. Starte Obsidian neu und melde dich dann auf deinem Server an.',
+  'account.ownServer.cleared': 'Gespeichert. Starte Obsidian neu, um wieder Atlas Online zu nutzen.',
 };

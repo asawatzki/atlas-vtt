@@ -1,6 +1,7 @@
 import { requireApiVersion, type Plugin } from 'obsidian';
 import { AtlasAccount } from '../account/AtlasAccount';
 import { obsidianHttp } from '../account/obsidianHttp';
+import { openOwnServer } from '../account/ownServer';
 import { SECRET_STORAGE_VERSION, secretTokenStore } from '../account/tokenStore';
 import { showNotice } from '../ui/notice';
 import { WorkerTimers, type Timers } from '../utils/workerTimers';
@@ -26,6 +27,7 @@ function lazyWorkerTimers(): { timers: Timers; dispose: () => void } {
  */
 export function registerAtlasAccount(plugin: Plugin): AtlasAccount {
   const { app } = plugin;
+  openOwnServer(app);
   const { timers, dispose } = lazyWorkerTimers();
   const account = AtlasAccount.open(app, {
     http: obsidianHttp,

@@ -1,7 +1,7 @@
 import type { ConnectionStats, GmMessage } from '../protocol/index.ts';
 import type { CreatedTable } from './createdTable.ts';
 import type { GateFrame } from './joinGate.ts';
-import { RELAY_ORIGIN } from './servers.ts';
+import { relayOrigin } from './servers.ts';
 import { TableConnection, type GateEvents, type TableEvents } from './TableConnection.ts';
 import type { RosterLink } from './tableRoster.ts';
 
@@ -40,4 +40,4 @@ export interface TableOutbox extends RosterLink {
 export type OpenOutbox = (table: CreatedTable, events: TableEvents, gate: GateEvents | null) => TableOutbox;
 
 /** The table's socket to Atlas's relay. */
-export const relayOutbox: OpenOutbox = (table, events, gate) => new TableConnection(RELAY_ORIGIN, table.code, table.secret, events, gate);
+export const relayOutbox: OpenOutbox = (table, events, gate) => new TableConnection(relayOrigin(), table.code, table.secret, events, gate);

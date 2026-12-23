@@ -1,7 +1,7 @@
 import type { App } from 'obsidian';
 import type { Timers } from '../utils/workerTimers';
 import { t } from '../i18n';
-import { ACCOUNT_PAGE_URL, ACCOUNTS_ORIGIN } from './accountServers';
+import { accountPageUrl, accountsOrigin } from './ownServer';
 import { identityOfToken, signOutToken, type AccountIdentity } from './accountIdentity';
 import { DeviceSignIn } from './deviceFlow.ts';
 import type { Http } from './http.ts';
@@ -130,7 +130,7 @@ export class AtlasAccount {
   signIn(again = false): Promise<SignInResult> {
     if (!this.ports.available) return Promise.resolve('unavailable');
     if (this.flow !== null) return this.flow.done;
-    const sign = new DeviceSignIn({ http: this.ports.http, timers: this.ports.timers, origin: ACCOUNTS_ORIGIN, openUrl: this.ports.openUrl });
+    const sign = new DeviceSignIn({ http: this.ports.http, timers: this.ports.timers, origin: accountsOrigin(), openUrl: this.ports.openUrl });
     const done = this.runSignIn(sign);
     this.flow = { sign, done, again };
     this.userCode = null;
@@ -155,7 +155,7 @@ export class AtlasAccount {
       for (const hook of this.beforeSignOutHooks) await hook().catch(() => undefined);
     }
     this.forget(null);
-    if (token !== null) await signOutToken(this.ports.http, ACCOUNTS_ORIGIN, token);
+    if (token !== null) await signOutToken(this.ports.http, accountsOrigin(), token);
   }
 
   /** A server refused the token: it is forgotten, and the GM is told (`message`, else the general sentence). */
@@ -167,7 +167,7 @@ export class AtlasAccount {
 
   /** Opens the account page in the browser: the Terms, the email and linked accounts are seen to there. */
   openAccountPage(): void {
-    this.ports.openUrl(ACCOUNT_PAGE_URL);
+    this.ports.openUrl(accountPageUrl());
   }
 
   private async runSignIn(sign: DeviceSignIn): Promise<SignInResult> {
@@ -187,12 +187,12 @@ export class AtlasAccount {
       this.ports.tokens.set(end.token);
     } catch {
       this.ports.notify(t('account.noStorage'));
-      void signOutToken(this.ports.http, ACCOUNTS_ORIGIN, end.token);
+      void signOutToken(this.ports.http, accountsOrigin(), end.token);
       this.changed();
       return 'failed';
     }
     // A re-approval leaves no older session of this device behind.
-    if (replaced !== null && replaced !== end.token) void signOutToken(this.ports.http, ACCOUNTS_ORIGIN, replaced);
+    if (replaced !== null && replaced !== end.token) void signOutToken(this.ports.http, accountsOrigin(), replaced);
     this.who = null;
     this.changed();
     for (const listener of this.signedInListeners) listener();
@@ -200,10 +200,10 @@ export class AtlasAccount {
   }
 
   private async check(token: string): Promise<void> {
-    let answer = await identityOfToken(this.ports.http, ACCOUNTS_ORIGIN, token);
+    let answer = await identityOfToken(this.ports.http, accountsOrigin(), token);
     if (answer === 'unreachable' && this.token() === token) {
       await new Promise<void>((resolve) => this.ports.timers.setTimer(resolve, RETRY_MS));
-      if (this.token() === token) answer = await identityOfToken(this.ports.http, ACCOUNTS_ORIGIN, token);
+      if (this.token() === token) answer = await identityOfToken(this.ports.http, accountsOrigin(), token);
     }
     if (this.token() !== token) return;
     if (answer === 'signed-out') return this.signedOutByServer();

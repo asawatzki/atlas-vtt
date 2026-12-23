@@ -1,3 +1,6 @@
+/** Atlas's table server: what a join link names, and where tables are asked for. */
+export const RELAY_ORIGIN = 'https://play.atlas-vtt.dev';
+
 /** The Atlas account service, where the GM signs in, and the Armarium's API: the only origin the account token goes to besides the table server. */
 export const ACCOUNTS_ORIGIN = 'https://api.atlas-vtt.dev';
 

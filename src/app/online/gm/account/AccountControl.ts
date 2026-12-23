@@ -1,7 +1,7 @@
 import type { AtlasAccount } from '../../../account/AtlasAccount';
 import type { Http } from '../../../account/http.ts';
 import type { Timers } from '../companionTimers.ts';
-import { RELAY_ORIGIN } from '../servers.ts';
+import { relayOrigin } from '../servers.ts';
 import { accountView, SERVER_SIGNED_OUT_TEXT, type AccountFacts, type AccountView } from './accountView.ts';
 import { RelayAccount, type AccountAnswer } from './relayAccount.ts';
 
@@ -96,7 +96,7 @@ export class AccountControl {
   }
 
   private async check(token: string): Promise<void> {
-    const answer = await new RelayAccount(this.ports.http, RELAY_ORIGIN, token).me();
+    const answer = await new RelayAccount(this.ports.http, relayOrigin(), token).me();
     if (this.token() !== token) return;
     if (answer === 'signed-out') return this.signedOutByServer();
     this.me = answer === 'unavailable' ? 'unreachable' : answer;

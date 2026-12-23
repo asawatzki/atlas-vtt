@@ -83,6 +83,6 @@ describe('the Atlas account\'s source', () => {
   it('sends it as a bearer from the account service\'s calls and the Armarium\'s API only', () => {
     expect(naming(/Bearer \$\{/)).toEqual(['account/accountIdentity.ts', 'armarium/upload/armariumApi.ts']);
     expect(readFileSync(path.join(SRC, 'account/accountServers.ts'), 'utf8')).toContain("ACCOUNTS_ORIGIN = 'https://api.atlas-vtt.dev'");
-    expect(readFileSync(path.join(SRC, 'armarium/upload/armariumApi.ts'), 'utf8')).toContain('ARMARIUM_API = `${ACCOUNTS_ORIGIN}/v1/armarium`');
+    expect(readFileSync(path.join(SRC, 'armarium/upload/armariumApi.ts'), 'utf8')).toContain('armariumApi = (): string => `${accountsOrigin()}/v1/armarium`');
   });
 });

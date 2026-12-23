@@ -46,7 +46,7 @@ import { nameAnnotationAuthors } from '../../annotations/annotationAuthors';
 import { secretSaltStore } from './account/saltStore.ts';
 import { AssetSalt } from './assets/assetSalt.ts';
 import { AssetStoreClient } from './assets/storeClient.ts';
-import { RELAY_ORIGIN } from './servers.ts';
+import { relayOrigin } from './servers.ts';
 import type { HostAccount } from './tableStart.ts';
 import { tableControlsStore } from '../../stores/tableControlsStore';
 import { AtlasGmScreen } from '../gmScreen/AtlasGmScreen.ts';
@@ -103,7 +103,7 @@ export class OnlineFeature extends Component {
     this.app = plugin.app;
     const campaigns = this.campaigns();
     this.online = new OnlineControl(this.app, new Ownership(playedSeats(campaigns)), campaigns);
-    const store = new AssetStoreClient(RELAY_ORIGIN, () => this.account.token());
+    const store = new AssetStoreClient(relayOrigin(), () => this.account.token());
     const signedIn = (): boolean => this.account.token() !== null;
     this.salt = new AssetSalt({
       store: secretSaltStore(this.app),

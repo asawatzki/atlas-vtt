@@ -16,7 +16,7 @@ import { giveTokens, markTokens, playerTokenRows, type PlayerTokenRow } from './
 import { presentOnPlayerView } from './presentedScene.ts';
 import { presentedSceneOf } from '../../services/presentedScene';
 import type { SavedTable } from './savedTable.ts';
-import { RELAY_ORIGIN } from './servers.ts';
+import { relayOrigin } from './servers.ts';
 import type { TableCampaigns } from './tableCampaigns.ts';
 import { createCampaignTable, NO_ACCOUNT, refused, startBlock, type HostAccount } from './tableStart.ts';
 import type { TableStatus } from './TableConnection.ts';
@@ -313,7 +313,7 @@ export class OnlineControl {
     this.keep(saved);
     this.ownership.bind(seats);
     this.campaigns.bound(saved.campaignId);
-    const table = new OnlineTable(this.app, RELAY_ORIGIN, saved, this.outbox, saved.mapPath, this.ownership, seats, saved.gate, {
+    const table = new OnlineTable(this.app, relayOrigin(), saved, this.outbox, saved.mapPath, this.ownership, seats, saved.gate, {
       status: () => {
         // A welcome says what the relay needs now; an older relay names nothing and needs nothing.
         if (table.status === 'online') rememberMinLevel(this.app, table.minLevel ?? 0);

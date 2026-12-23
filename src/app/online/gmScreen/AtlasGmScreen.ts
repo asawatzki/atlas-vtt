@@ -3,7 +3,7 @@ import { obsidianHttp } from '../../account/obsidianHttp.ts';
 import type { AccountApi } from '../gm/account/AccountControl.ts';
 import { showNotice } from '../../ui/notice';
 import { companionTimers } from '../gm/companionTimers.ts';
-import { RELAY_ORIGIN } from '../gm/servers.ts';
+import { relayOrigin } from '../gm/servers.ts';
 import { relayOutbox } from '../gm/tableOutbox.ts';
 import { channelCryptoOf } from './channel/index.ts';
 import type { GmScreenRecord } from './gmScreenRecord.ts';
@@ -39,8 +39,8 @@ export class AtlasGmScreen {
     this.session = new GmScreenSession({
       crypto: channelCryptoOf(crypto),
       timers: companionTimers(),
-      origin: RELAY_ORIGIN,
-      create: relayRooms(obsidianHttp, RELAY_ORIGIN, account, relayOutbox, companionTimers()),
+      origin: relayOrigin(),
+      create: relayRooms(obsidianHttp, relayOrigin(), account, relayOutbox, companionTimers()),
       open: relayOutbox,
       save: (record) => {
         this.saved = record;

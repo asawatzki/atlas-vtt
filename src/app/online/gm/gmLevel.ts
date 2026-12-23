@@ -1,6 +1,6 @@
 import type { App } from 'obsidian';
 import { GM_LEVEL, isRecord, readLevel } from '../protocol/index.ts';
-import { RELAY_ORIGIN } from './servers.ts';
+import { relayOrigin } from './servers.ts';
 import { t } from '../../i18n';
 
 /** Device-local: the least GM level the relay last asked for, which relay said so, and when. */
@@ -17,13 +17,13 @@ export const UPDATE_AFTER_TEXT = t('online.updateAfter');
 
 /** Keeps what the relay last said it needs, from a welcome, a refused table or a refused hello. */
 export function rememberMinLevel(app: App, level: number): void {
-  app.saveLocalStorage(MIN_LEVEL_KEY, { origin: RELAY_ORIGIN, level, at: Date.now() });
+  app.saveLocalStorage(MIN_LEVEL_KEY, { origin: relayOrigin(), level, at: Date.now() });
 }
 
 /** What this build's relay asked for within the last hour; another relay's word (a staging build's) counts for nothing. */
 export function knownMinLevel(app: App): number {
   const saved: unknown = app.loadLocalStorage(MIN_LEVEL_KEY);
-  if (!isRecord(saved) || saved.origin !== RELAY_ORIGIN || typeof saved.at !== 'number') return 0;
+  if (!isRecord(saved) || saved.origin !== relayOrigin() || typeof saved.at !== 'number') return 0;
   return Date.now() - saved.at > REMEMBER_MS ? 0 : readLevel(saved.level);
 }
 

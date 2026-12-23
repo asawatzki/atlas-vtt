@@ -21,4 +21,11 @@ export const account = {
   'account.unreachable': 'Atlas cannot reach the sign-in right now.',
   'account.serverSignedOut': 'You were signed out of your Atlas account.',
   'account.noStorage': 'Obsidian cannot keep the sign-in on this device: its secure storage is not available.',
+  'account.ownServer.heading': 'Own server',
+  'account.ownServer.name': 'Server address',
+  'account.ownServer.desc': 'Host online tables on a server you run yourself, for example https://table.example.org. Leave it empty for Atlas Online. The address stays on this device and counts once Obsidian starts again.',
+  'account.ownServer.save': 'Save',
+  'account.ownServer.invalid': 'Enter an address without a path, like https://table.example.org.',
+  'account.ownServer.saved': 'Saved. Restart Obsidian, then sign in on your server.',
+  'account.ownServer.cleared': 'Saved. Restart Obsidian to use Atlas Online again.',
 } as const satisfies Record<string, Message>;

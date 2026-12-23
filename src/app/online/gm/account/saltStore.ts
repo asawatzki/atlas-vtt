@@ -1,4 +1,5 @@
 import { requireApiVersion, type App } from 'obsidian';
+import { serverSecretId } from '../../../account/ownServer';
 
 /** The secret's id: the salt the GM's asset ids are made with, kept beside the account token. */
 export const SALT_SECRET_ID = 'atlas-online-salt';
@@ -35,9 +36,10 @@ export function secretSaltStore(app: App): SaltStore {
   // The version is written out: the lint rule that allows `secretStorage` reads it from this call.
   if (requireApiVersion('1.11.4')) {
     const storage = app.secretStorage;
+    const id = serverSecretId(SALT_SECRET_ID);
     const write = (text: string): void => {
       try {
-        storage.setSecret(SALT_SECRET_ID, text);
+        storage.setSecret(id, text);
       } catch {
         // Nothing is kept where storage is not available.
       }
@@ -45,7 +47,7 @@ export function secretSaltStore(app: App): SaltStore {
     return {
       get: () => {
         try {
-          return saltOf(storage.getSecret(SALT_SECRET_ID));
+          return saltOf(storage.getSecret(id));
         } catch {
           return null;
         }

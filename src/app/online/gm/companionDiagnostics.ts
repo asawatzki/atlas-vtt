@@ -4,7 +4,7 @@ import {
 } from '../protocol/index.ts';
 import { apiVersion, Platform, requestUrl } from 'obsidian';
 import type { CompanionFeedback } from './companionReports.ts';
-import { RELAY_ORIGIN } from './servers.ts';
+import { relayOrigin } from './servers.ts';
 
 /** Where the companion's own code runs in a stack: Obsidian names a plugin's script by its id. */
 const OWN_FRAMES = 'plugin:atlas-online';
@@ -53,7 +53,7 @@ export class CompanionDiagnostics implements CompanionFeedback {
         return [table?.code ?? '', table?.secret ?? '', ...this.joinCodes(), ...facts.playerNames()].filter((text) => text !== '');
       },
       post: async (report) => {
-        await postJson(`${RELAY_ORIGIN}${REPORTS_PATH}`, report);
+        await postJson(`${relayOrigin()}${REPORTS_PATH}`, report);
       },
       now: () => Date.now(),
       enabled: () => facts.reportErrors(),
@@ -87,7 +87,7 @@ export class CompanionDiagnostics implements CompanionFeedback {
       diagnostics: withDiagnostics ? { ...this.environment(), table: await this.tag(), errors: this.reporter.recentIds(), connection: this.facts.connection() } : null,
     };
     try {
-      return feedbackResultOf(await postJson(`${RELAY_ORIGIN}${FEEDBACK_PATH}`, post));
+      return feedbackResultOf(await postJson(`${relayOrigin()}${FEEDBACK_PATH}`, post));
     } catch {
       return 'failed';
     }
@@ -97,7 +97,7 @@ export class CompanionDiagnostics implements CompanionFeedback {
     if (!(thrown instanceof Error) || thrown.stack?.includes(OWN_FRAMES) !== true) return;
     void this.reporter.capture(kind, thrown).then((id) => {
       if (id === null) return;
-      const where = this.facts.reportErrors() ? ` reported to ${new URL(RELAY_ORIGIN).host}` : ' (error reports are off, nothing was sent)';
+      const where = this.facts.reportErrors() ? ` reported to ${new URL(relayOrigin()).host}` : ' (error reports are off, nothing was sent)';
       console.warn(`Atlas Online: error ${id}${where}`);
     });
   }

@@ -5,7 +5,7 @@ import { sceneStoreOf } from './mapViewOf.ts';
 import { CAMPAIGNS_LOADING_TEXT, campaignLink, linkRefusal, NO_CAMPAIGN_TEXT, type TableSeats } from './campaignSeats.ts';
 import type { CreatedTable } from './createdTable.ts';
 import { createTable } from './createTable.ts';
-import { RELAY_ORIGIN } from './servers.ts';
+import { relayOrigin } from './servers.ts';
 import { endStrayTable } from './strayTable.ts';
 import type { TableCampaigns } from './tableCampaigns.ts';
 import type { OpenOutbox } from './tableOutbox.ts';
@@ -60,7 +60,7 @@ export async function createCampaignTable(campaigns: TableCampaigns, campaignId:
   const link = seats === null ? null : campaignLink(seats);
   if (seats === null || link === null) return refused(seats === null ? CAMPAIGNS_LOADING_TEXT : linkRefusal(seats));
   // Whether this account may host is the relay's answer alone: nothing here looks at what the account was last said to hold.
-  const created = await createTable(obsidianHttp, RELAY_ORIGIN, token, link);
+  const created = await createTable(obsidianHttp, relayOrigin(), token, link);
   if (!('message' in created) && created.code !== link) {
     endStrayTable(open, created);
     return refused(OTHER_LINK_TEXT);
