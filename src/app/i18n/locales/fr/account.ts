@@ -20,4 +20,11 @@ export const account: Translation = {
   'account.unreachable': 'Atlas ne parvient pas à joindre le service de connexion pour le moment.',
   'account.serverSignedOut': 'Vous avez été déconnecté de votre compte Atlas.',
   'account.noStorage': 'Obsidian ne peut pas conserver la connexion sur cet appareil : son stockage sécurisé n\'est pas disponible.',
+  'account.ownServer.heading': 'Serveur personnel',
+  'account.ownServer.name': 'Adresse du serveur',
+  'account.ownServer.desc': 'Hébergez les tables en ligne sur votre propre serveur, par exemple https://table.example.org. Laissez vide pour utiliser Atlas Online. L’adresse reste sur cet appareil et s’applique au redémarrage d’Obsidian.',
+  'account.ownServer.save': 'Enregistrer',
+  'account.ownServer.invalid': 'Saisissez une adresse sans chemin, comme https://table.example.org.',
+  'account.ownServer.saved': 'Enregistré. Redémarrez Obsidian, puis connectez-vous sur votre serveur.',
+  'account.ownServer.cleared': 'Enregistré. Redémarrez Obsidian pour utiliser de nouveau Atlas Online.',
 };

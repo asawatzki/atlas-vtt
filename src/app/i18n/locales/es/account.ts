@@ -20,4 +20,11 @@ export const account: Translation = {
   'account.unreachable': 'Atlas no puede acceder al inicio de sesión ahora mismo.',
   'account.serverSignedOut': 'Se cerró la sesión de tu cuenta de Atlas.',
   'account.noStorage': 'Obsidian no puede guardar la sesión en este dispositivo: su almacenamiento seguro no está disponible.',
+  'account.ownServer.heading': 'Servidor propio',
+  'account.ownServer.name': 'Dirección del servidor',
+  'account.ownServer.desc': 'Aloja las mesas en línea en un servidor tuyo, por ejemplo https://table.example.org. Déjalo vacío para usar Atlas Online. La dirección se queda en este dispositivo y se aplica al reiniciar Obsidian.',
+  'account.ownServer.save': 'Guardar',
+  'account.ownServer.invalid': 'Escribe una dirección sin ruta, como https://table.example.org.',
+  'account.ownServer.saved': 'Guardado. Reinicia Obsidian y luego inicia sesión en tu servidor.',
+  'account.ownServer.cleared': 'Guardado. Reinicia Obsidian para volver a usar Atlas Online.',
 };

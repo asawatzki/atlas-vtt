@@ -20,4 +20,11 @@ export const account: Translation = {
   'account.unreachable': 'Atlas 暂时无法连接登录服务。',
   'account.serverSignedOut': '你已退出 Atlas 账户。',
   'account.noStorage': 'Obsidian 无法在此设备上保存登录状态：安全存储不可用。',
+  'account.ownServer.heading': '自有服务器',
+  'account.ownServer.name': '服务器地址',
+  'account.ownServer.desc': '在你自己运行的服务器上主持在线游戏，例如 https://table.example.org。留空则使用 Atlas Online。地址只保存在此设备上，重启 Obsidian 后生效。',
+  'account.ownServer.save': '保存',
+  'account.ownServer.invalid': '请输入不带路径的地址，例如 https://table.example.org。',
+  'account.ownServer.saved': '已保存。请重启 Obsidian，然后在你的服务器上登录。',
+  'account.ownServer.cleared': '已保存。请重启 Obsidian 以重新使用 Atlas Online。',
 };

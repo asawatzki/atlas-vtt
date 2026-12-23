@@ -20,4 +20,11 @@ export const account: Translation = {
   'account.unreachable': 'Сейчас Atlas не может связаться со службой входа.',
   'account.serverSignedOut': 'Вы вышли из аккаунта Atlas.',
   'account.noStorage': 'Obsidian не может сохранить вход на этом устройстве: его защищённое хранилище недоступно.',
+  'account.ownServer.heading': 'Собственный сервер',
+  'account.ownServer.name': 'Адрес сервера',
+  'account.ownServer.desc': 'Проводите онлайн-игры на собственном сервере, например https://table.example.org. Оставьте поле пустым, чтобы использовать Atlas Online. Адрес хранится только на этом устройстве и действует после перезапуска Obsidian.',
+  'account.ownServer.save': 'Сохранить',
+  'account.ownServer.invalid': 'Введите адрес без пути, например https://table.example.org.',
+  'account.ownServer.saved': 'Сохранено. Перезапустите Obsidian, затем войдите на своём сервере.',
+  'account.ownServer.cleared': 'Сохранено. Перезапустите Obsidian, чтобы снова использовать Atlas Online.',
 };

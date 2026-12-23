@@ -20,4 +20,11 @@ export const account: Translation = {
   'account.unreachable': 'Al momento Atlas non riesce a raggiungere il servizio di accesso.',
   'account.serverSignedOut': 'Sei stato disconnesso dal tuo account Atlas.',
   'account.noStorage': 'Obsidian non può conservare l’accesso su questo dispositivo: l’archiviazione sicura non è disponibile.',
+  'account.ownServer.heading': 'Server personale',
+  'account.ownServer.name': 'Indirizzo del server',
+  'account.ownServer.desc': 'Ospita i tavoli online su un server tuo, per esempio https://table.example.org. Lascia vuoto per usare Atlas Online. L’indirizzo resta su questo dispositivo e vale dal prossimo avvio di Obsidian.',
+  'account.ownServer.save': 'Salva',
+  'account.ownServer.invalid': 'Inserisci un indirizzo senza percorso, come https://table.example.org.',
+  'account.ownServer.saved': 'Salvato. Riavvia Obsidian, poi accedi sul tuo server.',
+  'account.ownServer.cleared': 'Salvato. Riavvia Obsidian per usare di nuovo Atlas Online.',
 };
